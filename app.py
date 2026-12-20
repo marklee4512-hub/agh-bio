@@ -189,6 +189,7 @@ UI_TEXT = {
         "tour_inquiry": "✈️ 오늘은 시드니 어디로 여행을 갈까?",
         "tour_link": "👉 **[MIN Tour & Travel 시드니 투어 문의](https://www.instagram.com/mintourtravel)**",
         "close_btn": "❌ 닫기 (AI 상담으로 돌아가기)", "ai_listen_btn": "🔍 AI 설명 듣기",
+        "shop_btn": "🛒 aghgreen.com에서 보기",
         "reels_title": "📸 매장 소식 (Store Reels)", "reels_info": "💡 폴더 안에 `.mp4` 영상을 넣으시면 자동 재생됩니다.",
         "ai_loading": "🤖 AI가 답변을 생성 중입니다...",
         "float1": "원하시는 제품을 찾기 힘드신가요?<br>카운터에 계신 사장님을 편하게 불러주세요! 🙋‍♂️",
@@ -223,6 +224,7 @@ UI_TEXT = {
         "tour_inquiry": "✈️ Where to travel in Sydney today?",
         "tour_link": "👉 **[MIN Tour & Travel Sydney Tour Inquiry](https://www.instagram.com/mintourtravel)**",
         "close_btn": "❌ Close (Back to AI Chat)", "ai_listen_btn": "🔍 Listen to AI Explanation",
+        "shop_btn": "🛒 View on aghgreen.com",
         "reels_title": "📸 Store Reels", "reels_info": "💡 Put `.mp4` videos in the folder to auto-play.",
         "ai_loading": "🤖 AI is generating a response...",
         "float1": "Having trouble finding a product?<br>Please feel free to ask our manager! 🙋‍♂️",
@@ -259,6 +261,7 @@ UI_TEXT["CN"].update({
     "tour_inquiry": "✈️ 今天去悉尼哪里玩？",
     "tour_link": "👉 **[MIN Tour & Travel 悉尼旅游咨询](https://www.instagram.com/mintourtravel)**",
     "close_btn": "❌ 关闭 (返回AI咨询)", "ai_listen_btn": "🔍 听取AI讲解",
+    "shop_btn": "🛒 前往 aghgreen.com 查看",
     "reels_title": "📸 门店动态 (Store Reels)", "reels_info": "💡 将 `.mp4` 视频放入文件夹即可自动播放。",
     "ai_loading": "🤖 AI 正在生成回答...",
     "float1": "找不到您想要的型号吗？<br>请随时呼叫柜台老板！🙋‍♂️",
@@ -294,16 +297,17 @@ UI_TEXT["JP"].update({
     "tour_inquiry": "✈️ 今日はシドニーのどこへ旅行に行こうか？",
     "tour_link": "👉 **[MIN Tour & Travel シドニーツアーのお問い合わせ](https://www.instagram.com/mintourtravel)**",
     "close_btn": "❌ 閉じる (AI相談に戻る)", "ai_listen_btn": "🔍 AIの説明を聞く",
+    "shop_btn": "🛒 aghgreen.comで見る",
     "reels_title": "📸 店舗ニュース (Store Reels)", "reels_info": "💡 フォルダ内に `.mp4` 動画を入れると自動再生されます。",
     "ai_loading": "🤖 AIが回答を生成中です...",
     "float1": "お探しの製品が見つかりませんか？<br>カウンターの店長をお気軽にお呼びください！🙋‍♂️",
     "float2": "1店舗で$300以上のお買い上げで<br>空港免税(9%)の特典をお見逃しなく！✈️",
     "float3": "左側のサイドバーのカテゴリボタンを押して<br>カテゴリ別の製品をご覧ください 👆",
     "float4": "目の健康、関節、疲労回復など<br>症状にぴったりの製品をおすすめします！🍀",
-    "categories": { "뼈_관절_연골": "🦴 骨・関節", "눈_시력": "👁️ 目の健康", "면역력_에너지": "⚡ 免疫・疲労回復", "심혈관_콜레스테롤_간": "❤️ 心血管・肝臓", "여성건강_노화방지": "👩 女性・アンチエイジング", "기관지_구강": "🗣️ 気管支・口腔", "두뇌_혈행": "🧠 脳・睡眠", "유산균_비マスター_어린이_성인_남성": "💊 マルチビタミン", "위건강_마누카꿀": "🍯 マヌカハニー・胃腸", "뷰티": "✨ 美容・ギフト", "반려동물_건강": "🐶 ペットの健康", "기타_라이프스타일": "🛏️ ライフスタイル" }
+    "categories": { "뼈_관절_연골": "🦴 骨・関節", "눈_시력": "👁️ 目の健康", "면역력_에너지": "⚡ 免疫・疲労回復", "심혈관_콜레스테롤_간": "❤️ 心血管・肝臓", "여성건강_노화방지": "👩 女性・アンチエイジング", "기관지_구강": "🗣️ 気管支・口腔", "두뇌_혈행": "🧠 脳・睡眠", "유산균_비타민_어린이_성인_남성": "💊 マルチビタミン", "위건강_마누카꿀": "🍯 マヌカハニー・胃腸", "뷰티": "✨ 美容・ギフト", "반려동물_건강": "🐶 ペットの健康", "기타_라이프스타일": "🛏️ ライフスタイル" }
 })
 
-# 5. API 설정 (가장 검증되고 에러 없는 3.6-flash 버전으로 복귀)
+# 5. API 설정 (가장 검증되고 에러 없는 3.6-flash 버전 유지)
 load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
 genai.configure(api_key=api_key)
@@ -325,15 +329,15 @@ if "current_md_picks" not in st.session_state:
 def set_category(cat_name): st.session_state.selected_category = cat_name
 
 # 제품명을 누를 때 원본 한국어 이름을 기억해두는 로직 추가
-def trigger_ai_consultation(query, img_path=None, kr_prod_name=None):
+def trigger_ai_consultation(query, img_url=None, kr_prod_name=None):
     st.session_state.chat_query = query
-    st.session_state.chat_img = img_path
+    st.session_state.chat_img = img_url
     st.session_state.selected_category = None
     if kr_prod_name:
         st.session_state.last_viewed_product_kr = kr_prod_name
-        st.session_state.last_viewed_img = img_path
+        st.session_state.last_viewed_img = img_url
 
-# --- 7. JSON 데이터 로더 (안전한 파일 로딩) ---
+# --- 7. JSON 데이터 로더 (새 쇼핑몰 & 쇼피파이 이미지 URL 연동) ---
 @st.cache_data
 def load_product_data():
     file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'products.json')
@@ -351,14 +355,8 @@ def load_product_data():
                         cat_list = []
                         if isinstance(items, list):
                             for item in items:
-                                link = item.get("link", "")
-                                extracted_id = "default"
-                                if link:
-                                    match_srl = re.search(r'document_srl=(\d+)', link)
-                                    match_slash = re.search(r'/(\d+)/?$', link)
-                                    if match_srl: extracted_id = match_srl.group(1)
-                                    elif match_slash: extracted_id = match_slash.group(1)
-                                item["image_file"] = f"{extracted_id}.jpg"
+                                item["image_url"] = item.get("image", "")
+                                item["shop_link"] = item.get("shop_link", "")
                                 cat_list.append(item)
                                 flat_products.append(item)
                         categories[cat_name] = cat_list
@@ -459,7 +457,7 @@ with st.sidebar:
         display_name = t["categories"].get(cat_name, f"📌 {cat_name[:6]}..")
         grid_cols[idx % 2].button(display_name, on_click=set_category, args=(cat_name,), use_container_width=True)
 
-    # 🚨 안정적인 3.6-flash 복귀 및 취소선 방어 지시문
+    # 🚨 안정적인 3.6-flash 유지 및 취소선 방어 지시문
     system_instruction = f"""
     너는 호주 프리미엄 건강식품 매장 'AGH GREENHEALTH'의 AI '바이오'야.
     제품 설명 시 절대 HTML 태그(<hr>, <div>, <h3> 등)를 사용하지 마라!
@@ -524,7 +522,8 @@ with tab1:
             drawn = 0
             for idx, prod in enumerate(target_products):
                 p_name = prod.get("name", "No Name")
-                p_img = prod.get("image_file", "") 
+                p_img_url = prod.get("image_url", "")
+                p_shop_link = prod.get("shop_link", "")
                 p_eff = prod.get("efficacy", "")
                 
                 t_name, t_eff = get_translated_product(p_name, p_eff, lang_code)
@@ -535,11 +534,9 @@ with tab1:
                 
                 with cols[drawn % 3]:
                     with st.container(border=True):
-                        img_path = f"images/{p_img}"
-                        if p_img and os.path.exists(img_path):
-                            st.image(img_path, use_container_width=True)
+                        if p_img_url:
+                            st.image(p_img_url, use_container_width=True)
                         else:
-                            img_path = None
                             st.image("https://via.placeholder.com/300x200?text=No+Image", use_container_width=True)
                         
                         st.markdown(f'<span class="product-name">{t_name}</span>', unsafe_allow_html=True)
@@ -552,8 +549,16 @@ with tab1:
                         
                         st.caption(f"{t_eff[:50]}..." if len(t_eff) > 50 else t_eff)
                         
-                        # 버튼을 누를 때 원본 한국어 이름(p_name)을 기억하도록 전달
-                        st.button(t["ai_listen_btn"], key=f"btn_{st.session_state.selected_category}_{drawn}_{p_name}", on_click=trigger_ai_consultation, args=(t["prod_detail_prompt"].replace("{product}", t_name), img_path, p_name), use_container_width=True)
+                        # 버튼을 누를 때 원본 한국어 이름(p_name)과 이미지 URL을 함께 전달
+                        st.button(
+                            t["ai_listen_btn"],
+                            key=f"btn_{st.session_state.selected_category}_{drawn}_{p_name}",
+                            on_click=trigger_ai_consultation,
+                            args=(t["prod_detail_prompt"].replace("{product}", t_name), p_img_url if p_img_url else None, p_name),
+                            use_container_width=True
+                        )
+                        if p_shop_link:
+                            st.link_button(t["shop_btn"], p_shop_link, use_container_width=True)
                 drawn += 1
 
         st.markdown("<br>", unsafe_allow_html=True)
@@ -607,7 +612,7 @@ with tab1:
         history_for_gemini = [{"role": "model" if m["role"] == "assistant" else "user", "parts": [m["content"]]} for m in st.session_state.messages[:-1]]
 
         with st.chat_message("assistant"):
-            if img_to_show and os.path.exists(img_to_show):
+            if img_to_show:
                 st.image(img_to_show, width=300)
                 
             with st.spinner(t["ai_loading"]):
@@ -625,7 +630,7 @@ with tab1:
                     if audio_on: autoplay_audio(cleaned_response, lang_code)
                     
                     assistant_msg = {"role": "assistant", "content": cleaned_response}
-                    if img_to_show and os.path.exists(img_to_show):
+                    if img_to_show:
                         assistant_msg["image"] = img_to_show
                         
                     st.session_state.messages.append(assistant_msg)

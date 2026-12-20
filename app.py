@@ -615,27 +615,28 @@ with tab1:
             if img_to_show:
                 st.image(img_to_show, width=300)
                 
-            with st.spinner(t["ai_loading"]):
-                try:
-                    chat = model.start_chat(history=history_for_gemini)
-                    response = chat.send_message(injected_prompt)
-                    ai_response = response.text
+            placeholder = st.empty()
+            full_response = ""
+            try:
+                chat = model.start_chat(history=history_for_gemini)
+                response = chat.send_message(injected_prompt, stream=True)
+                for chunk in response:
+                    if chunk.text:
+                        full_response += chunk.text
+                        cleaned = full_response.replace("```html\n", "").replace("```html", "").replace("```\n", "").replace("```", "").replace("~", "-")
+                        placeholder.markdown(cleaned + "▌", unsafe_allow_html=True)
+
+                cleaned_response = full_response.replace("```html\n", "").replace("```html", "").replace("```\n", "").replace("```", "").replace("~", "-")
+                placeholder.markdown(cleaned_response, unsafe_allow_html=True)
+                if audio_on: autoplay_audio(cleaned_response, lang_code)
+                
+                assistant_msg = {"role": "assistant", "content": cleaned_response}
+                if img_to_show:
+                    assistant_msg["image"] = img_to_show
                     
-                    cleaned_response = ai_response.replace("```html\n", "").replace("```html", "").replace("```\n", "").replace("```", "")
-                    
-                    # 🚨 취소선 방어막: 출력물에서 물결표 강제 치환
-                    cleaned_response = cleaned_response.replace("~", "-")
-                    
-                    st.markdown(cleaned_response, unsafe_allow_html=True)
-                    if audio_on: autoplay_audio(cleaned_response, lang_code)
-                    
-                    assistant_msg = {"role": "assistant", "content": cleaned_response}
-                    if img_to_show:
-                        assistant_msg["image"] = img_to_show
-                        
-                    st.session_state.messages.append(assistant_msg)
-                except Exception:
-                    st.error("⚠️ 시스템 오류가 발생했습니다.")
+                st.session_state.messages.append(assistant_msg)
+            except Exception as e:
+                placeholder.error(f"⚠️ 시스템 오류가 발생했습니다: {e}")
 
 # ----------------- [탭 2: 다국어 택배 & TRS 가이드] -----------------
 with tab2:
